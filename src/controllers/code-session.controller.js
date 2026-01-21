@@ -3,7 +3,7 @@ import * as service from "../services/code-session.service.js";
 export const createSession = async (req, res, next) => {
   try {
     const session = await service.createSession(req.body);
-    res.status(201).json(session);
+    res.status(200).json(session);
   } catch (err) {
     next(err);
   }
@@ -24,7 +24,7 @@ export const runCode = async (req, res, next) => {
   try {
     const { sessionId } = req.params;
     const execution = await service.runCode(sessionId);
-    res.status(202).json(execution);
+    res.status(200).json(execution);
   } catch (err) {
     next(err);
   }
